@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Engineer and FDE Roadmap Tracker</title>
+<meta name="claude:search" content="A checklist roadmap for becoming an AI engineer or forward deployed engineer, in eight stages from Python to deployment, with learning links, build projects and an FDE section. Tick items to track progress; progress is saved in the browser. Looks like a study planner or learning tracker.">
+<style>
+:root{--bg:#f6f7f4;--surface:#fff;--ink:#17201c;--mute:#5d6b64;--line:#d9ded8;--accent:#0f6b5c;--accent-ink:#fff;--bar:#e3e8e2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101613;--surface:#18201c;--ink:#e8eee9;--mute:#98a8a0;--line:#2b3730;--accent:#4fc3a9;--accent-ink:#06201a;--bar:#25302a}}
+:root[data-theme="dark"]{--bg:#101613;--surface:#18201c;--ink:#e8eee9;--mute:#98a8a0;--line:#2b3730;--accent:#4fc3a9;--accent-ink:#06201a;--bar:#25302a}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Serif 4",Georgia,serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 64px}
+h1{font:700 2rem/1.15 "Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;margin:8px 0 6px;letter-spacing:-.02em}
+.lede{color:var(--mute);margin:0 0 18px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:10px 0;z-index:5;border-bottom:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:"Helvetica Neue",Arial,sans-serif;font-size:.9rem}
+.bar{flex:1;height:10px;background:var(--bar);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+button{font:inherit;font-family:"Helvetica Neue",Arial,sans-serif;font-size:.8rem;background:none;border:1px solid var(--line);color:var(--mute);border-radius:6px;padding:4px 10px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin:18px 0;padding:6px 18px 14px}
+section.fde{border-color:var(--accent);border-width:2px}
+h2{font:700 1.2rem/1.3 "Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;margin:14px 0 2px}
+.sub{color:var(--mute);font-size:.9rem;margin:0 0 8px}
+.cnt{float:right;font:.8rem "Helvetica Neue",Arial,sans-serif;color:var(--mute)}
+label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);cursor:pointer}
+label:first-of-type{border-top:0}
+input[type=checkbox]{margin-top:5px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.t{flex:1}
+.t a{color:var(--accent);text-underline-offset:3px}
+input:checked+.t{opacity:.55;text-decoration:line-through}
+.proj{margin:10px 0 0;padding:10px 12px;border-left:3px solid var(--accent);background:var(--bg);font-size:.93rem}
+@media (max-width:480px){h1{font-size:1.6rem}}
+</style>
+</head>
+<body>
+<main>
+<h1>AI engineer and FDE roadmap</h1>
+<p class="lede">Eight stages, in order. Tick items as you finish them; your progress is saved in this browser.</p>
+<div class="top"><div class="row"><span id="pct">0%</span><div class="bar"><i id="fill"></i></div><span id="tot">0/0</span><button id="exp" type="button">Export</button><button id="imp" type="button">Import</button><input id="file" type="file" accept="application/json" hidden><button id="reset" type="button">Reset</button></div></div>
+<div id="app"></div>
+</main>
+<script>
+const D=[
+{h:"1. Python for AI engineering",s:"Weeks 1–3",p:"Build: a CLI that calls an LLM API and returns Pydantic-validated JSON.",i:[
+["Python tutorial","https://docs.python.org/3/tutorial/"],
+["Type hints, dataclasses and Pydantic","https://docs.pydantic.dev/"],
+["asyncio and concurrent API calls","https://docs.python.org/3/library/asyncio.html"],
+["Project setup with uv","https://docs.astral.sh/uv/"],
+["Testing with pytest","https://docs.pytest.org/"],
+["FastAPI tutorial","https://fastapi.tiangolo.com/tutorial/"],
+["Practice articles","https://realpython.com/"]]},
+{h:"2. Machine learning and deep learning fundamentals",s:"Weeks 3–8",p:"Build: train a small classifier in scikit-learn, then a neural net in PyTorch.",i:[
+["Machine Learning Specialization (Andrew Ng)","https://www.coursera.org/specializations/machine-learning-introduction"],
+["Neural networks, visual intro (3Blue1Brown)","https://www.3blue1brown.com/topics/neural-networks"],
+["Practical Deep Learning (fast.ai)","https://course.fast.ai/"],
+["Neural Networks: Zero to Hero (Karpathy)","https://karpathy.ai/zero-to-hero.html"],
+["scikit-learn user guide","https://scikit-learn.org/stable/user_guide.html"],
+["PyTorch tutorials","https://pytorch.org/tutorials/"],
+["StatQuest for statistics refreshers","https://statquest.org/"]]},
+{h:"3. Transformers, LLMs and tokenization",s:"Weeks 8–11",p:"Build: a tiny GPT following Karpathy, and a script comparing token counts across models.",i:[
+["The Illustrated Transformer","https://jalammar.github.io/illustrated-transformer/"],
+["Attention Is All You Need (paper)","https://arxiv.org/abs/1706.03762"],
+["Hugging Face LLM course","https://huggingface.co/learn/llm-course"],
+["Let’s build GPT (video)","https://www.youtube.com/watch?v=kCc8FmEb1nY"],
+["Let’s build the GPT tokenizer (video)","https://www.youtube.com/watch?v=zduSFxRajkE"],
+["tiktoken tokenizer library","https://github.com/openai/tiktoken"],
+["Prompt engineering guide (Anthropic)","https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview"]]},
+{h:"4. Embeddings and vector databases",s:"Weeks 11–13",p:"Build: semantic search over your own notes with two different vector stores.",i:[
+["Sentence-Transformers docs","https://www.sbert.net/"],
+["MTEB embedding leaderboard","https://huggingface.co/spaces/mteb/leaderboard"],
+["Chroma","https://docs.trychroma.com/"],
+["Qdrant","https://qdrant.tech/documentation/"],
+["pgvector (Postgres)","https://github.com/pgvector/pgvector"],
+["FAISS","https://github.com/facebookresearch/faiss"],
+["Pinecone learning center","https://www.pinecone.io/learn/"]]},
+{h:"5. RAG architecture and advanced RAG",s:"Weeks 13–16",p:"Build: a RAG app with chunking, hybrid search, reranking and citations.",i:[
+["LangChain RAG tutorial","https://python.langchain.com/docs/tutorials/rag/"],
+["LlamaIndex docs","https://docs.llamaindex.ai/"],
+["Contextual Retrieval (Anthropic)","https://www.anthropic.com/news/contextual-retrieval"],
+["Chunking strategies compared","https://www.pinecone.io/learn/chunking-strategies/"],
+["Hybrid search and reranking","https://www.pinecone.io/learn/series/rag/rerankers/"],
+["RAGAS for RAG evaluation","https://docs.ragas.io/"]]},
+{h:"6. AI agents, tool calling and MCP",s:"Weeks 16–20",p:"Build: an agent with 3+ tools, plus your own MCP server.",i:[
+["Building effective agents (Anthropic)","https://www.anthropic.com/engineering/building-effective-agents"],
+["Tool use overview (Claude docs)","https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview"],
+["Model Context Protocol","https://modelcontextprotocol.io/"],
+["Claude Agent SDK","https://docs.claude.com/en/docs/agent-sdk/overview"],
+["LangGraph","https://langchain-ai.github.io/langgraph/"],
+["Anthropic courses on GitHub","https://github.com/anthropics/courses"]]},
+{h:"7. LLM evaluation, testing and guardrails",s:"Weeks 20–23",p:"Build: an eval set of 50+ cases wired into CI that fails on regressions.",i:[
+["Your AI product needs evals (Hamel Husain)","https://hamel.dev/blog/posts/evals/"],
+["Develop tests and evals (Anthropic)","https://docs.claude.com/en/docs/test-and-evaluate/develop-tests"],
+["promptfoo","https://www.promptfoo.dev/docs/intro"],
+["OWASP Top 10 for LLM apps","https://genai.owasp.org/llm-top-10/"],
+["Guardrails AI","https://www.guardrailsai.com/docs"],
+["Prompt injection defenses (Claude docs)","https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks"]]},
+{h:"8. AI system design, deployment and monitoring",s:"Weeks 23–28",p:"Build: deploy your RAG or agent app in Docker with tracing, cost tracking and alerts.",i:[
+["AI Engineering (Chip Huyen, book)","https://www.oreilly.com/library/view/ai-engineering/9781098166298/"],
+["Docker get started","https://docs.docker.com/get-started/"],
+["Langfuse for tracing and evals","https://langfuse.com/docs"],
+["OpenTelemetry","https://opentelemetry.io/docs/"],
+["vLLM for self-hosted serving","https://docs.vllm.ai/"],
+["Prompt caching and cost control (Claude docs)","https://docs.claude.com/en/docs/build-with-claude/prompt-caching"]]},
+{h:"Forward deployed engineer track",s:"Run alongside stages 5–8",fde:1,p:"FDEs sit with customers, scope messy problems, and ship working systems fast. Your proof is two end-to-end projects with a written case study each.",i:[
+["Ship 2 projects on realistic messy data (PDFs, emails, CRM exports)"],
+["Write a one-page case study per project: problem, approach, result, trade-offs"],
+["Practice a 10-minute customer demo and record it"],
+["Learn integration basics: REST, OAuth, webhooks, SQL, SSO concepts"],
+["Practice scoping: turn a vague ask into requirements, risks and a 2-week plan"],
+["Study security and data handling: PII, access control, audit logs"],
+["Do 5 mock interviews: system design, coding, and a customer scenario"],
+["Publish projects on GitHub with a clear README and a demo video"],
+["Browse open roles and tailor your resume","https://www.anthropic.com/careers"]]}
+];
+const K="ai-roadmap-v1";let S={};
+try{S=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const app=document.getElementById("app");
+D.forEach((d,a)=>{
+ const sec=document.createElement("section");if(d.fde)sec.className="fde";
+ let h=`<h2><span class="cnt" id="c${a}"></span>${d.h}</h2><p class="sub">${d.s}</p>`;
+ d.i.forEach((it,b)=>{const id=a+"-"+b;
+  const t=it[1]?`<a href="${it[1]}" target="_blank" rel="noopener">${it[0]}</a>`:it[0];
+  h+=`<label><input type="checkbox" data-id="${id}"${S[id]?" checked":""}><span class="t">${t}</span></label>`});
+ h+=`<div class="proj">${d.p}</div>`;sec.innerHTML=h;app.appendChild(sec)});
+function upd(){let n=0,T=0;
+ D.forEach((d,a)=>{let c=0;d.i.forEach((_,b)=>{T++;if(S[a+"-"+b]){c++;n++}});
+  document.getElementById("c"+a).textContent=c+"/"+d.i.length});
+ const p=Math.round(n/T*100);
+ document.getElementById("pct").textContent=p+"%";
+ document.getElementById("fill").style.width=p+"%";
+ document.getElementById("tot").textContent=n+"/"+T}
+app.addEventListener("change",e=>{const id=e.target.dataset.id;if(!id)return;
+ if(e.target.checked)S[id]=1;else delete S[id];save();upd()});
+const rb=document.getElementById("reset");let armed=false;
+rb.addEventListener("click",()=>{
+ if(!armed){armed=true;rb.textContent="Click again to clear";setTimeout(()=>{armed=false;rb.textContent="Reset"},3000);return}
+ S={};save();document.querySelectorAll("input[type=checkbox]").forEach(c=>c.checked=false);
+ armed=false;rb.textContent="Reset";upd()});
+document.getElementById("exp").addEventListener("click",()=>{
+ const b=new Blob([JSON.stringify(S)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ai-roadmap-progress.json";a.click();URL.revokeObjectURL(a.href)});
+const f=document.getElementById("file");
+document.getElementById("imp").addEventListener("click",()=>f.click());
+f.addEventListener("change",()=>{const r=new FileReader();
+ r.onload=()=>{try{const o=JSON.parse(r.result);if(o&&typeof o==="object"){S=o;save();
+  document.querySelectorAll("input[type=checkbox]").forEach(c=>c.checked=!!S[c.dataset.id]);upd()}}catch(e){alert("That file is not a valid progress export.")}};
+ if(f.files[0])r.readAsText(f.files[0]);f.value=""});
+upd();
+</script>
+</body>
+</html>
